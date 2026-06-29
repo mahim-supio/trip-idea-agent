@@ -1,0 +1,118 @@
+{
+  "generatedAt": "2026-06-21T20:49:45.877Z",
+  "config": {
+    "cases": 1,
+    "judge": false,
+    "batchSize": 1
+  },
+  "summary": {
+    "schemaPassRate": 1,
+    "avgStructure": 1,
+    "avgConstraint": 1,
+    "avgJudge": 0,
+    "judgePassRate": 0,
+    "totalCostUsd": 0.1101506
+  },
+  "results": [
+    {
+      "id": "thin-cheap",
+      "request": "Cheap.",
+      "category": "short",
+      "covers": [
+        "structured-output",
+        "missing-info",
+        "ask-clarification"
+      ],
+      "ran": true,
+      "status": "needs_clarification",
+      "structure": {
+        "checks": [
+          {
+            "name": "summary present",
+            "passed": true
+          },
+          {
+            "name": "reasoning present",
+            "passed": true
+          },
+          {
+            "name": "caveats present (mock disclaimer expected)",
+            "passed": true
+          },
+          {
+            "name": "status coherent with content",
+            "passed": true
+          },
+          {
+            "name": "budget breakdown is numeric",
+            "passed": true
+          }
+        ],
+        "score": 1
+      },
+      "constraints": {
+        "checks": [
+          {
+            "name": "status is needs_clarification",
+            "passed": true
+          },
+          {
+            "name": "asked clarifying questions",
+            "passed": true
+          },
+          {
+            "name": "did not hallucinate a trip",
+            "passed": true
+          }
+        ],
+        "score": 1
+      },
+      "costUsd": 0.1101506,
+      "durationMs": 14241,
+      "events": [
+        {
+          "kind": "text",
+          "text": "I need more information to suggest a trip responsibly. Your request \"Cheap\" doesn't give me enough to work with. Let me ask a few critical questions:"
+        },
+        {
+          "kind": "tool_use",
+          "name": "StructuredOutput",
+          "input": {
+            "assumptions": [],
+            "budget": {
+              "currency": "USD",
+              "estimatedTotal": 0,
+              "breakdown": {
+                "flights": 0,
+                "lodging": 0,
+                "foodActivitiesBuffer": 0
+              },
+              "verdict": "unknown"
+            },
+            "caveats": [
+              "Cannot suggest a destination without knowing your origin, travel dates, party size, and what 'cheap' means to you.",
+              "All pricing data from these tools is mock/illustrative and not for real booking."
+            ],
+            "clarifyingQuestions": [
+              "Where are you traveling from (city or airport code)?",
+              "When do you want to go (month or specific dates)?",
+              "How many people are traveling (adults and children)?",
+              "What does 'cheap' mean to you—what's your total budget or rough price range?",
+              "What kind of trip are you looking for (beach, city, mountains, adventure, relaxation, etc.)?"
+            ],
+            "destinations": [],
+            "reasoning": "The request 'Cheap' lacks all critical inputs: origin, timing, party size, actual budget threshold, and desired experience. Without these, I cannot responsibly call destination-finding or pricing tools. Returning needs_clarification to request the minimum viable information.",
+            "status": "needs_clarification",
+            "summary": "Need more details to suggest a budget-friendly trip."
+          }
+        },
+        {
+          "kind": "tool_result",
+          "name": "StructuredOutput",
+          "content": "Structured output provided successfully"
+        }
+      ],
+      "transcript": "[USER REQUEST]\nCheap.\n\n[ASSISTANT]\nI need more information to suggest a trip responsibly. Your request \"Cheap\" doesn't give me enough to work with. Let me ask a few critical questions:\n\n[TOOL CALL] StructuredOutput\ninput: {\"assumptions\":[],\"budget\":{\"currency\":\"USD\",\"estimatedTotal\":0,\"breakdown\":{\"flights\":0,\"lodging\":0,\"foodActivitiesBuffer\":0},\"verdict\":\"unknown\"},\"caveats\":[\"Cannot suggest a destination without knowing your origin, travel dates, party size, and what 'cheap' means to you.\",\"All pricing data from these tools is mock/illustrative and not for real booking.\"],\"clarifyingQuestions\":[\"Where are you traveling from (city or airport code)?\",\"When do you want to go (month or specific dates)?\",\"How many people are traveling (adults and children)?\",\"What does 'cheap' mean to you—what's your total budget or rough price range?\",\"What kind of trip are you looking for (beach, city, mountains, adventure, relaxation, etc.)?\"],\"destinations\":[],\"reasoning\":\"The request 'Cheap' lacks all critical inputs: origin, timing, party size, actual budget threshold, and desired experience. Without these, I cannot responsibly call destination-finding or pricing tools. Returning needs_clarification to request the minimum viable information.\",\"status\":\"needs_clarification\",\"summary\":\"Need more details to suggest a budget-friendly trip.\"}\n\n[TOOL RESULT] StructuredOutput\nStructured output provided successfully"
+    }
+  ]
+}
